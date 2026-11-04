@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="你的8周羽毛球增肌与膝关节强化计划。每日训练、饮食、重量记录与备份，适配 iPhone。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="羽程">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>羽程 · 8周训练计划</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>/* APP_CSS */</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="#today" aria-label="羽程首页"><span class="brand-mark" aria-hidden="true">↗</span><span>羽程<small>训练 · 饮食 · 记录</small></span></a>
+    <nav class="desktop-nav" aria-label="主导航"></nav>
+    <button class="button button-outline backup-trigger" data-action="backup"><span data-icon="archive"></span><span>设置</span></button>
+  </div></header>
+  <div class="page-shell"><main id="main" tabindex="-1"></main>
+  <footer class="page-footer"><span>羽程 · 8周训练计划</span><span>记录保存在当前设备</span></footer></div>
+  <nav class="mobile-nav" aria-label="主导航"></nav>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header"><div><span class="eyebrow">YOUR DATA</span><h2 id="settings-title">备份与设置</h2></div><button class="icon-button" data-action="close-dialog" aria-label="关闭设置">×</button></div>
+    <div class="dialog-content">
+      <p class="muted">记录自动保存在当前浏览器。换设备、清理浏览器或更换网址前，先导出备份；设备之间不会自动同步。</p>
+      <section class="setting-block"><h3>完整备份</h3><p>包含打卡、每组重量与次数、每日感受，以及完整计划原文。</p><button class="button button-primary full" data-action="export-json"><span data-icon="download"></span>导出备份 · JSON</button><button class="button button-soft full" data-action="import"><span data-icon="upload"></span>导入已有备份</button><p id="last-backup" class="small muted"></p></section>
+      <section class="setting-block"><h3>查看与留存</h3><button class="button button-outline full" data-action="export-csv">导出训练记录 · CSV</button><a class="text-link" href="./plan.md" download="badminton-training-plan.md">下载完整计划原文 ↗</a></section>
+      <section class="setting-block"><h3>计划起始日</h3><label for="start-date">第一周的周一</label><input id="start-date" type="date" required><p class="small muted">调整起始日只改变周数标记，已有记录仍按原日期保留。</p><button class="button button-outline full" data-action="save-start">保存起始日</button></section>
+      <p class="small muted">添加到 iPhone 主屏幕：用 Safari 打开网页 → 共享 → 添加到主屏幕。上线后首次打开完成缓存，即可离线查计划。主屏幕与浏览器中的记录若未共享，可通过备份迁移。</p>
+    </div>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-header"><div><span class="eyebrow">RESTORE</span><h2 id="import-title">恢复备份</h2></div><button class="icon-button" data-action="close-dialog" aria-label="取消导入">×</button></div>
+    <div class="dialog-content"><p id="import-summary"></p><fieldset class="import-options"><legend>如何处理现有记录？</legend><label><input type="radio" name="import-mode" value="merge" checked><span><strong>合并记录</strong><small>保留当前起始日；同日期的记录以备份为准。</small></span></label><label><input type="radio" name="import-mode" value="replace"><span><strong>替换全部记录</strong><small>使用备份的起始日和记录，覆盖当前全部数据。</small></span></label></fieldset><p class="small muted">建议先导出当前备份，再恢复另一份记录。</p><button class="button button-primary full" data-action="confirm-import">确认恢复</button></div>
+  </dialog>
+  <dialog id="exercise-dialog" aria-labelledby="exercise-title">
+    <div class="dialog-header"><h2 id="exercise-title">动作记录</h2><button class="icon-button" data-action="close-dialog" aria-label="关闭动作记录">×</button></div>
+    <div class="dialog-content" id="exercise-content"></div>
+  </dialog>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-header"><div><h2 id="feedback-title">练后反馈</h2><p id="feedback-date" class="small muted"></p></div><button class="icon-button" data-action="close-dialog" aria-label="关闭反馈">×</button></div>
+    <div class="dialog-content" id="feedback-content"></div>
+  </dialog>
+  <input type="file" id="backup-file" accept=".json,application/json" hidden>
+  <noscript><div class="noscript">请启用 JavaScript 查看训练工具，或<a href="./plan.md">下载完整计划</a>。</div></noscript>
+  <script>/* APP_JS */</script>
+</body>
+</html>
