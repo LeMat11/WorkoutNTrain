@@ -28,3 +28,12 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:0;width:calc(100%
 @media(max-width:360px){.page-shell{padding-left:13px;padding-right:13px}.topbar{padding-left:15px;padding-right:15px}.page-heading h1{font-size:18px}.day-schedule{padding:17px 13px;gap:7px}.schedule-time{font-size:23px}.schedule-actions .button{padding:8px;font-size:9px}.day-schedule h2{font-size:10px}.card{padding:15px}.exercise .check-label{gap:7px}.exercise-name{font-size:11px}.log-button{min-width:32px}.day-pill .day-type{font-size:8px}.dialog-content{padding-left:18px;padding-right:18px}}
 @media(max-width:680px){.exercise-name{font-size:13px}.exercise-target{font-size:11px}.meal-mini p{font-size:13px}}
 @media(max-width:360px){.exercise-name{font-size:12px}.exercise-target{font-size:10px}.meal-mini p{font-size:12px}}
+
+.topbar-actions{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.guide-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--forest);font-size:13px;font-weight:600;text-decoration:none}
+.guide-link:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:681px) and (max-width:1000px){
+ .topbar-inner{gap:10px}.desktop-nav{gap:0}.desktop-nav .nav-item{padding-inline:10px}.desktop-nav svg{display:none}
+}
+@media(max-width:680px){.topbar-actions{gap:16px}.guide-link{font-size:12px;gap:5px}}
+@media(max-width:360px){.topbar-actions{gap:10px}}

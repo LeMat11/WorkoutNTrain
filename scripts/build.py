@@ -47,9 +47,27 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
  const requestURL=new URL(event.request.url);const scopeURL=new URL(self.registration.scope);
  if(!requestURL.pathname.startsWith(scopeURL.pathname))return;
+ if(requestURL.pathname.startsWith(scopeURL.pathname+'embedded/'))return;
  event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)));}return response;}).catch(()=>caches.match(event.request).then(cached=>cached||(event.request.mode==='navigate'?caches.match(new URL('./index.html',self.registration.scope)):Response.error()))));
 });
 '''.replace('__VERSION__',version)
 (out/'sw.js').write_text(sw,encoding='utf-8')
 (out/'.nojekyll').touch()
 print(json.dumps({'bytes':len(html.encode()),'version':version,'files':len(list(out.iterdir()))}))
+
+# The separate handbook only downloads when a reader visits embedded/.
+book = out / 'embedded'
+worker = (root / 'reader-worker.js').read_text(encoding='utf-8')
+digest = hashlib.sha256(worker.encode())
+assets = []
+for path in sorted(book.rglob('*')):
+    if not path.is_file() or path.name.startswith('.') or path == book / 'sw.js':
+        continue
+    if path.suffix not in {'.js', '.css', '.html', '.webmanifest', '.svg', '.jpg', '.png'}:
+        continue
+    name = './' + path.relative_to(book).as_posix()
+    assets.append(name)
+    digest.update(name.encode())
+    digest.update(path.read_bytes())
+worker = worker.replace('__VERSION__', digest.hexdigest()[:16]).replace('__FILES__', json.dumps(assets, indent=2))
+(book / 'sw.js').write_text(worker, encoding='utf-8')

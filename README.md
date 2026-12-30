@@ -81,3 +81,11 @@ iPhone 使用时，通过 Safari 打开上面的正式地址，再选择「共�
 本机项目目录为 `badminton_train`，GitHub 仓库为 `WorkoutNTrain`，所有文件名使用英文；网页、计划和说明内容继续使用中文。入口为 `index.html`，使用说明为 `user-guide.txt`，检查记录为 `validation-notes.txt`。
 
 预览图：`iphone-preview.png`、`desktop-preview.png`、`feedback-preview.png`。下载文件使用 `badminton-training-plan.md`、`shuttle-backup_日期_时间戳.json` 和 `shuttle-training-log_日期.csv`。
+
+## 嵌入式工程手册
+
+[双语手册](https://lemat11.github.io/WorkoutNTrain/embedded/) 也可从羽程顶栏打开。它与训练页分别保存进度和备份。手册内的「Aa」可迁移学习记录。用手机浏览器打开手册网址并添加到主屏幕，即可单独启动阅读。
+
+手册资源位于 `embedded/`。首次联网打开手册且缓存完成后，正文、照片、图示和交互实验均可离线使用。外部资料需要联网。仅使用训练页不会下载手册图片。修改手册后执行 `npm run build`，以更新离线清单及版本。
+
+照片来源和许可见[署名页](https://lemat11.github.io/WorkoutNTrain/embedded/#about)。19 张 SparkFun 产品照片采用 CC BY-NC-SA 3.0，仅供非商业用途。部分照片已等比缩小、转换格式或移除定位元数据，保留各自的署名和许可。
